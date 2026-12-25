@@ -105,7 +105,7 @@ class ZeroContext:
 
     def exit(self, flag=0, backward=False):
         """
-        Reduce scatter gradients when backward and release all parameters from buffer to block_storge when forward is done.
+        Reduce scatter gradients when backward and release all parameters from buffer to block_storage when forward is done.
         """
         if not self._need_release:
             return

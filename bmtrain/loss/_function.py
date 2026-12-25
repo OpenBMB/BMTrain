@@ -6,7 +6,7 @@ CHECK_INPUT = lambda x: x.is_contiguous() and x.is_cuda
 
 def has_inf_nan(g_half: torch.Tensor, out: torch.Tensor) -> None:
     assert out.dtype == torch.uint8, "out must be a uint8 tensor"
-    assert CHECK_INPUT(g_half), "g_fp16 must be contiguous and on cuda"
+    assert CHECK_INPUT(g_half), "g_half must be contiguous and on cuda"
     assert CHECK_INPUT(out), "out must be contiguous and on cuda"
     mid = torch.zeros(1024, device=out.device, dtype=out.dtype)
     stream = torch.cuda.current_stream().cuda_stream
@@ -111,7 +111,7 @@ def cross_entropy_backward_inplace(
         )
     else:
         raise ValueError(
-            f"cross_entropy_backward not supported for dtype {input.dtype}"
+            f"cross_entropy_backward not supported for dtype {x.dtype}"
         )
 
 

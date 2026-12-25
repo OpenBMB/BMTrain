@@ -117,7 +117,7 @@ def adam_fp16(
     assert CHECK_INPUT(param_fp32), "param_fp32 must be contiguous and on cuda"
     assert CHECK_INPUT(param_fp16), "param_fp16 must be contiguous and on cuda"
     assert CHECK_INPUT(g_fp16), "g_fp16 must be contiguous and on cuda"
-    assert CHECK_INPUT(m_fp16), "m_fp32 must be contiguous and on cuda"
+    assert CHECK_INPUT(m_fp16), "m_fp16 must be contiguous and on cuda"
     assert CHECK_INPUT(v_fp32), "v_fp32 must be contiguous and on cuda"
     assert param_fp32.dtype == torch.float32, "param_fp32 must be float32 tensor"
     assert param_fp16.dtype == torch.float16, "param_fp16 must be float16 tensor"
@@ -132,7 +132,7 @@ def adam_fp16(
     ), "param_fp32 and g_fp16 must have the same number of elements"
     assert (
         param_fp32.numel() == m_fp16.numel()
-    ), "param_fp32 and m_fp32 must have the same number of elements"
+    ), "param_fp32 and m_fp16 must have the same number of elements"
     assert (
         param_fp32.numel() == v_fp32.numel()
     ), "param_fp32 and v_fp32 must have the same number of elements"
@@ -178,19 +178,19 @@ def adam_bf16(
     assert CHECK_INPUT(m_fp32), "m_fp32 must be contiguous and on cuda"
     assert CHECK_INPUT(v_fp32), "v_fp32 must be contiguous and on cuda"
     assert param_fp32.dtype == torch.float32, "param_fp32 must be float32 tensor"
-    assert param_bf16.dtype == torch.bfloat16, "param_fp16 must be float16 tensor"
+    assert param_bf16.dtype == torch.bfloat16, "param_bf16 must be bfloat16 tensor"
     assert g_bf16.dtype == torch.bfloat16, "g_bf16 must be bfloat16 tensor"
-    assert m_fp32.dtype == torch.float32, "m_fp32 must be bfloat16 tensor"
+    assert m_fp32.dtype == torch.float32, "m_fp32 must be float32 tensor"
     assert v_fp32.dtype == torch.float32, "v_fp32 must be float32 tensor"
     assert (
         param_fp32.numel() == param_bf16.numel()
     ), "param_fp32 and param_bf16 must have the same number of elements"
     assert (
         param_fp32.numel() == g_bf16.numel()
-    ), "param_fp32 and g_fp16 must have the same number of elements"
+    ), "param_fp32 and g_bf16 must have the same number of elements"
     assert (
         param_fp32.numel() == m_fp32.numel()
-    ), "param_fp32 and m_m_fp32 must have the same number of elements"
+    ), "param_fp32 and m_fp32 must have the same number of elements"
     assert (
         param_fp32.numel() == v_fp32.numel()
     ), "param_fp32 and v_fp32 must have the same number of elements"

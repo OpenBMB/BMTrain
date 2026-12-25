@@ -31,7 +31,7 @@ def check_torch_version(version_str):
 
 def load_nccl_pypi():
     """
-    Check if current nccl is avaliable.
+    Check if current nccl is available.
     """
     try:
         import nvidia.nccl
@@ -143,10 +143,10 @@ def see_memory(message, detail=False):
 
 def tp_split_tensor(tensor, split_dim):
     """
-    Outpus the tensor with config["toplogy"].tp_id split at split dim.
+    Outputs the tensor with config["topology"].tp_id split at split dim.
 
     Args:
-        tensor (torch.tensor): The tensor to be splited.
+        tensor (torch.tensor): The tensor to be split.
         split_dim (int): The dim to split the input tensor.
 
     """
